@@ -1,7 +1,22 @@
 # iPSC-DvirLab
 
+## מתחילים כאן · חפיפה לצוות
+
+להצטרפות לפרויקט קיים פתחו את [המדריך בעברית](HANDOVER.md). הוא כולל התקנה ב־Windows, תרגיל ראשון והנחיות לעבודה עם Codex.
+
+- [יומן חפיפה ומשימות](BACKLOG.md)
+- [פרסום גרסה, בדיקות וטיפול בתקלות](DEPLOYMENT.md)
+- [מסד נתונים ושירותי Google](DATABASE.md)
+- [הנחיות ל־Codex](AGENTS.md)
+
+האתר בנוי עם Next.js 14 ו־Supabase. המסכים נמצאים תחת src/app, רכיבים תחת src/components, קוד משותף תחת src/lib ופונקציות שרת תחת supabase/functions.
+
+## Historical setup notes
+
+The following notes describe the original setup. Verify plans, schedules and integrations before use. The schema is partial and the file tree predates Splits and Flow. For an existing project follow [the handover guide](HANDOVER.md).
+
 A shared lab duty roster app for managing daily iPSC medium changes.  
-Built with **Next.js 14 + Supabase + Google OAuth**, deployable 100% free.
+Built with **Next.js 14 + Supabase + Google OAuth**.
 
 ---
 
@@ -24,7 +39,7 @@ Built with **Next.js 14 + Supabase + Google OAuth**, deployable 100% free.
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/YOUR_ORG/ipsc-dvirlab.git
+git clone https://github.com/yahelshe1924/ipsc-dvirlab.git
 cd ipsc-dvirlab
 npm install
 
@@ -32,8 +47,7 @@ npm install
 cp .env.example .env.local
 # → edit .env.local with your Supabase + Google credentials
 
-# 3. Run the DB schema
-# Open Supabase Dashboard → SQL Editor, paste contents of supabase/schema.sql, Run.
+# 3. Confirm an isolated test database per DATABASE.md.
 
 # 4. Start dev server
 npm run dev
@@ -227,7 +241,7 @@ ipsc-dvirlab/
 ├── .env.example                      # Env vars template
 ├── package.json
 ├── supabase/
-│   ├── schema.sql                    # Full Postgres schema
+│   ├── schema.sql                    # Partial original schema
 │   └── functions/
 │       ├── assignment-notify/        # Email + GCal on assignment change
 │       ├── daily-reminder/           # 10:45 AM unreported duty reminder
