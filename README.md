@@ -2,7 +2,7 @@
 
 ## מתחילים כאן · חפיפה לצוות
 
-להצטרפות לפרויקט קיים פתחו את [המדריך בעברית](HANDOVER.md). הוא כולל התקנה ב־Windows, תרגיל ראשון והנחיות לעבודה עם Codex.
+להצטרפות לפרויקט קיים פתחו את [המדריך בעברית](HANDOVER.md). התחילו בחשבון המעבדה ב־GitHub ובחשבון אישי ב־Codex. המדריך כולל התקנה ב־Windows, תרגיל ראשון ופרסום דרך main ל[אתר הפעיל](https://ipsc-dvirlab.vercel.app/).
 
 - [יומן חפיפה ומשימות](BACKLOG.md)
 - [פרסום גרסה, בדיקות וטיפול בתקלות](DEPLOYMENT.md)
@@ -12,6 +12,8 @@
 האתר בנוי עם Next.js 14 ו־Supabase. המסכים נמצאים תחת src/app, רכיבים תחת src/components, קוד משותף תחת src/lib ופונקציות שרת תחת supabase/functions.
 
 ## Historical setup notes
+
+For maintenance use [the current integration notes](DATABASE.md). Skip the historical OAuth and provisioning steps below for an existing installation.
 
 The following notes describe the original setup. Verify plans, schedules and integrations before use. The schema is partial and the file tree predates Splits and Flow. For an existing project follow [the handover guide](HANDOVER.md).
 
