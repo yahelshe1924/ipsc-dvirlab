@@ -9,7 +9,7 @@
 | members | זהות חבר צוות, דוא״ל, מצב והעדפות אישיות | people, settings, middleware.ts |
 | duty_assignments | שיבוץ לפי תאריך, member_id מפנה לחבר | calendar, stats ודף הבית |
 | assignment_audit | היסטוריה עם חבר קודם, חדש ומבצע השינוי | calendar כותב בנפרד מהשיבוץ |
-| settings | הגדרות כלליות, פונקציות התזכורת קוראות רשומה 1 | daily-reminder, monthly-alert |
+| settings | הגדרות כלליות, קוד ההתראה החודשית קורא רשומה 1 | monthly-alert |
 | calendar_feed | תצוגה לפי תאריך | archive, daily-reminder |
 | splits | רשומות לפי מזהה, קבוצה, מספר ומצב | דף הבית, splits וארכיון |
 | split_registrations | הרשמות הקשורות לרשומה ולחבר | דף הבית ו־splits |
@@ -38,7 +38,7 @@
 |---|---|---|
 | assignment-notify | הודעות על שיבוץ וסנכרון יומן | אירוע שינוי שיבוץ, העדפות חבר ומזהה אירוע ביומן |
 | flow-ready-notify | הודעה לצוות Flow | אירוע מפעיל וסימון משלוח ברשומה |
-| daily-reminder | תזכורת יומית | מתזמן, תאריך ו־calendar_feed |
+| daily-reminder | תזכורת לתורן בלבד כשטרם דווח ביצוע, ללא עותק לאחראי | מתזמן, תאריך ו־calendar_feed |
 | monthly-alert | התרעה חודשית | מתזמן, שיבוצים והגדרות כלליות |
 
 שמות משתני השרת לבדיקה בלבד, בלי ערכים. Supabase משתמש ב־SUPABASE_URL וב־SUPABASE_SERVICE_ROLE_KEY. לדואר בדקו FROM_EMAIL ואת GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN. ליומן בדקו DUTY_CALENDAR_ID ואת GOOGLE_CALENDAR_CLIENT_ID, GOOGLE_CALENDAR_CLIENT_SECRET, GOOGLE_CALENDAR_REFRESH_TOKEN. פרטי החיבור לשירותים נשארים בצד השרת. בדקו בנפרד את ספק הכניסה Google ב־Supabase Auth.

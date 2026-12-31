@@ -16,8 +16,7 @@
  *
  * What this function does:
  *   1. Checks today's duty assignment.
- *   2. If volume_ml is still null → send a completion reminder.
- *   3. Fetches responsible_contact from settings for CC.
+ *   2. If volume_ml is still null, remind only the assigned member.
  */
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -37,9 +36,8 @@ async function getAccessToken(clientId: string, clientSecret: string, refreshTok
   return (await res.json()).access_token;
 }
 
-async function sendEmail(to: string, cc: string | null, subject: string, body: string, accessToken: string) {
+async function sendEmail(to: string, subject: string, body: string, accessToken: string) {
   const headers = [`From: iPSC Lab <${FROM_EMAIL}>`, `To: ${to}`];
-  if (cc) headers.push(`Cc: ${cc}`);
   headers.push(`Subject: ${subject}`, "Content-Type: text/plain; charset=utf-8", "", body);
   const raw = btoa(unescape(encodeURIComponent(headers.join("\r\n"))))
     .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -54,10 +52,7 @@ Deno.serve(async (_req) => {
   // Today's date in Jerusalem timezone
   const todayISO = new Date().toLocaleDateString("en-CA", { timeZone:"Asia/Jerusalem" }); // "YYYY-MM-DD"
 
-  const [{ data: duty }, { data: settings }] = await Promise.all([
-    supabase.from("calendar_feed").select("*").eq("duty_date", todayISO).single(),
-    supabase.from("settings").select("*").eq("id", 1).single(),
-  ]);
+  const { data: duty } = await supabase.from("calendar_feed").select("*").eq("duty_date", todayISO).single();
 
   // No assignment today — nothing to remind
   if (!duty?.member_id) return new Response(JSON.stringify({ skipped: "no assignee" }), { status: 200 });
@@ -69,13 +64,11 @@ Deno.serve(async (_req) => {
     Deno.env.get("GMAIL_CLIENT_ID")!, Deno.env.get("GMAIL_CLIENT_SECRET")!, Deno.env.get("GMAIL_REFRESH_TOKEN")!
   );
 
-  const responsible = settings?.responsible_email ?? null;
   const assigneeName = duty.member_name ?? "Lab member";
   const assigneeEmail = duty.member_email;
 
   await sendEmail(
     assigneeEmail,
-    responsible,
     `Reminder: iPSC medium change due today (${todayISO})`,
     `Hi ${assigneeName},\n\nThis is a reminder that the iPSC medium change for today (${todayISO}) has not yet been reported.\n\nPlease complete the standard 12 mL medium replacement and mark it as completed in iPSC-DvirLab.\n\n— iPSC-DvirLab`,
     gmailToken
